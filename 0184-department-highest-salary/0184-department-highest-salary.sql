@@ -1,7 +1,9 @@
-SELECT d.name as Department , e.name as Employee , e.salary as Salary from Employee e
-JOIN Department d
+SELECT d.name as Department, e.name as Employee, e.salary as Salary
+FROM Employee e
+LEFT JOIN Department d
 ON e.departmentId = d.id
-WHERE e.salary = (
-    SELECT Max(e2.salary) FROM Employee e2
-    WHERE e2.departmentId = e.departmentId
-)
+WHERE (e.departmentId, e.salary) IN (
+    SELECT departmentId, Max(salary)
+    FROM Employee
+    GROUP BY departmentId 
+);
