@@ -1,18 +1,28 @@
 class Solution:
     def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
-        res = []
+        #eat -> e:1, a:1,t:1 ate -> e:1,a:1,t:1 [1,0,0,0,1...1]
+
         hasher = {}
-        for i in range(len(strs)):
-            stringer = strs[i]
-            sort_str = ''.join(sorted(stringer))
-            if sort_str not in hasher:
-                hasher[sort_str] = []
-            hasher[sort_str].append(stringer)
+        for word in strs:
+            char_array = [0]*26
+            for char in word:
+                char_array[ord(char) - ord('a')]+=1
+            
+
+            key = tuple(char_array)
+            if key not in hasher:
+                hasher[key] = []
+            
+            hasher[key].append(word)
         
-        for key,val in hasher.items():
-            res.append(val)
-        
-        return res
+        return list(hasher.values())
+
+            
+
+
+
+
+
 
 
 
