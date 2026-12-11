@@ -13,6 +13,6 @@ class Solution:
             min_dp[i] = min(nums[i] , min_dp[i-1]*nums[i] , max_dp[i-1]*nums[i])
 
         n = len(nums)
-        return max(max(max_dp) , max(min_dp))
+        return max(max_dp)
 
         
