@@ -1,16 +1,20 @@
 class Solution:
     def appealSum(self, s: str) -> int:
         n = len(s)
-        res = 0
-        last_repeated = {}
+        dp = [0] * n
 
-        for i , ch in enumerate(s):
-            prev = last_repeated.get(ch,-1)
+        dp[0] = 1
+        last_occured = {}
+        last_occured[s[0]] = 0
 
-            res+= (i - prev) * (n - i)
-            last_repeated[ch] = i
+        for i in range(1,n):
+            prev = last_occured.get(s[i],-1)
+
+            dp[i] = dp[i-1] + i - prev
+            last_occured[s[i]] = i
         
-        return res
+        return sum(dp)
 
 
+            
         
