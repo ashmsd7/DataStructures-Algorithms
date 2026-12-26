@@ -5,42 +5,22 @@
 #         self.next = next
 class Solution:
     def removeNthFromEnd(self, head: ListNode | None, n: int) -> ListNode | None:
-        #removing the nth node , how to do it?
+        #another approach -> fast and slow pointers. maintain a distance of 'n' nodes between the fast and slow pointer, so when fast reaches the end , slow will be at the node we would like to remove.
 
-        # use a pointer to find length of linked list, then traverse again to find out len - nth node from start and change its pointer reference to the next node ?
+        dummy = ListNode(0)
+        fast = dummy
+        slow = dummy
+        dummy.next = head
 
-        curr = head
-        length = 0
-
-        while curr:
-            length+=1
-            curr = curr.next #find length of the list
+        for _ in range(n+1):
+            fast = fast.next
         
-        if n == length:
-            return head.next
+        #now fast is at 'n' and slow at '0', but we need to reach nth node from the end which is 'len(list) - n' node. so fast -> len(list) node and slow at 'n' node is required
+
+        while fast:
+            fast = fast.next
+            slow = slow.next
         
-        remove = length - n #index to remove
-
-        prev = remove - 1 #we need to reach the node that is before the target node we are looking to remove, so we can directly just change its reference to the node after target element.
-
-        curr = head
-        for _ in range(prev):
-            curr = curr.next
-        
-        curr.next = curr.next.next
-
-        return head
-
-        #edge case -> if n == length meaning last node , it wouldnt have any node after it and my prev will become '-1'
-
-
-
-
-
-
-
-        
-
-
-
+        slow.next = slow.next.next
+        return dummy.next
         
