@@ -5,21 +5,22 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def maxDepth(self, root: Optional[TreeNode]) -> int:
+    def maxDepth(self, root: TreeNode | None) -> int:
         depth = 0
-        queue = deque([root])
-        
+        q = deque([root])
         if not root:
             return 0
-
-        while queue:
-            size = len(queue)
-            for _ in range(size):
-                node = queue.popleft()  
+        while q:
+            size = len(q)
+            for _ in range(size): #remove all nodes from that level 
+                node = q.popleft()
                 if node.left:
-                    queue.append(node.left)
+                    q.append(node.left)
                 if node.right:
-                    queue.append(node.right)
+                    q.append(node.right)
+                
             depth+=1
+
         return depth
+
         
