@@ -5,23 +5,26 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:
+    def buildTree(self, preorder: list[int], inorder: list[int]) -> TreeNode | None:
 
-        if not preorder or not inorder:
+        #derive the tree structure from given inorder and preorder travrsal values
+
+        #inorder -> left root right
+        #preorder -> root left right, so preorder will return first or root element always
+
+        if not inorder or not preorder:
             return None
         
         root = TreeNode(preorder[0])
 
-        index = inorder.index(root.val)
+        k = inorder.index(root.val) #find index of the root and then split the array because its then left side and right side. we can recursively build trees again and swap the inorder and preorder values with sliced array, this will keep running it hits end and values are stored
 
-        root.left = self.buildTree(preorder[1:index+1],inorder[:index])
+        root.left = self.buildTree(preorder[1:k+1], inorder[:k]) #root is already sorted so thats why 1: and :k instead of :k+1
 
-        root.right = self.buildTree(preorder[index+1:],inorder[index+1:])        
+        root.right = self.buildTree(preorder[k+1:] , inorder[k+1:])
 
         return root
 
-
-
-
+        #damn i solved it myself this time :)
 
         
